@@ -15,14 +15,21 @@ data ingestion, forecasting, and investor reporting.
 - Service health endpoint
 - Application information endpoint
 - Interactive API documentation
+- Containerized application infrastructure
+- PostgreSQL relational database
+- Multi-container orchestration with Docker Compose
+- Persistent database storage using Docker volumes
+- Environment-based configuration
 
 ## Technology Stack
 
-- Python
+- Python 3.13
 - FastAPI
 - Uvicorn
-- Git
+- PostgreSQL 17
 - Docker
+- Docker Compose
+- Git & GitHub
 
 ## Local Development
 
@@ -62,51 +69,42 @@ python -m uvicorn backend.app.main:app --reload
 
 Under active development.
 
-## Running with Docker
+## Running with Docker Compose
 
-CapitalLedger can be run using Docker without
-installing Python or application dependencies locally.
+CapitalLedger uses Docker Compose to manage its
+FastAPI backend and PostgreSQL database.
 
-### Build the image
+### Configure environment variables
 
-```bash
-docker build -t capital-ledger:0.1.0 .
-```
+Copy `.env.example` to `.env` and configure
+your local database credentials.
 
-### Start the container
-
-```bash
-docker run -d --name capital-ledger-api -p 127.0.0.1:8000:8000 capital-ledger:0.1.0
-```
-
-### Access the API
-
-- Health: http://localhost:8000/health
-- Information: http://localhost:8000/info
-- Documentation: http://localhost:8000/docs
-
-### View application logs
+### Start the application
 
 ```bash
-docker logs capital-ledger-api
+docker compose up -d --build
 ```
 
-### Stop the container
+### Verify service status
 
 ```bash
-docker stop capital-ledger-api
+docker compose ps
 ```
 
-### Restart the container
+### Access PostgreSQL
 
 ```bash
-docker start capital-ledger-api
+docker compose exec db psql -U capital_admin -d capital_ledger
 ```
 
-### Remove the container
+### Stop the application
 
 ```bash
-docker rm capital-ledger-api
+docker compose down
 ```
 
-Stop the container before removing it.
+Database records persist across container restarts
+and recreation through a named Docker volume.
+
+Do not use `docker compose down -v` unless you
+intentionally want to remove the database volume.
