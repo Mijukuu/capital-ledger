@@ -22,6 +22,7 @@ data ingestion, forecasting, and investor reporting.
 - FastAPI
 - Uvicorn
 - Git
+- Docker
 
 ## Local Development
 
@@ -60,3 +61,52 @@ python -m uvicorn backend.app.main:app --reload
 ## Project Status
 
 Under active development.
+
+## Running with Docker
+
+CapitalLedger can be run using Docker without
+installing Python or application dependencies locally.
+
+### Build the image
+
+```bash
+docker build -t capital-ledger:0.1.0 .
+```
+
+### Start the container
+
+```bash
+docker run -d --name capital-ledger-api -p 127.0.0.1:8000:8000 capital-ledger:0.1.0
+```
+
+### Access the API
+
+- Health: http://localhost:8000/health
+- Information: http://localhost:8000/info
+- Documentation: http://localhost:8000/docs
+
+### View application logs
+
+```bash
+docker logs capital-ledger-api
+```
+
+### Stop the container
+
+```bash
+docker stop capital-ledger-api
+```
+
+### Restart the container
+
+```bash
+docker start capital-ledger-api
+```
+
+### Remove the container
+
+```bash
+docker rm capital-ledger-api
+```
+
+Stop the container before removing it.
